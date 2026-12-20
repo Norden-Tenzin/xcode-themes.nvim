@@ -49,6 +49,9 @@ for (name, file) in variants {
   }
   print("  ['\(name)'] = {")
   for (key, source) in editor { print("    \(key) = '\(hex(theme[source] as! String))',") }
+  // The Default themes leave the cursor to macOS, which makes it blue.
+  let cursor = (theme["DVTSourceTextInsertionPointColor"] as? String).map(hex) ?? "#007AFF"
+  print("    cursor = '\(cursor)',")
   for (key, source) in syntax { print("    \(key) = '\(hex(colors["xcode.syntax." + source]!))',") }
   print("  },")
 }

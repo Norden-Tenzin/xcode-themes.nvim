@@ -26,7 +26,8 @@ Shown in Ghostty with rust-analyzer, nvim-tree and gitsigns, which are not inclu
 | `xcode-classic-dark` | `xcode-classic-light` |
 | `xcode-high-contrast-dark` | `xcode-high-contrast-light` |
 
-Default and Classic differ only in their comments: gray in Default, green in Classic.
+Default and Classic differ in their comments, gray in Default and green in Classic, and in
+their cursor.
 High Contrast strengthens the text and most syntax colors, and darkens the dark background.
 
 ## Setup
@@ -43,7 +44,7 @@ language server for the project/SDK split. With lazy.nvim:
     require('xcode-themes').setup {
       transparent = false, -- let the terminal background show through
       terminal_background = false, -- also color the border around Neovim, until you quit
-      black_cursor = false, -- black in the light themes, like Xcode; see Cursor below
+      black_cursor = false, -- like Xcode in some light themes; see Cursor below
       bold_keywords = true,
       overrides = {}, -- e.g. { Comment = { fg = '#84B360', italic = true } }
     }
@@ -57,9 +58,14 @@ call it before `:colorscheme`. See `:help xcode-themes` for all options.
 
 ### Cursor
 
-Xcode's cursor is white in the dark themes and black in the light ones. In the light themes it
-is blue here by default, because many terminals draw the letter under the cursor in black, and
-on a black cursor it would disappear. To get the black cursor, as in the screenshots:
+| | Dark | Light |
+|---|---|---|
+| Default | Blue | Blue |
+| Classic, High Contrast | White | Black |
+
+These are Xcode's cursor colors. The black one is replaced with blue by default, because many
+terminals draw the letter under the cursor in black, and it would disappear. To get the black
+cursor, as in the screenshots:
 
 1. Let your terminal match the letter to the background. The
    [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) themes already

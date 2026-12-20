@@ -3,7 +3,7 @@ local M = {}
 ---@class xcode-themes.Opts
 ---@field transparent? boolean Let the terminal background show through
 ---@field terminal_background? boolean Recolor the terminal's own background, seen around the edges
----@field black_cursor? boolean Black cursor in the light themes, like Xcode. See `:help xcode-themes-cursor`
+---@field black_cursor? boolean Black cursor in the light Classic and High Contrast themes, like Xcode. See `:help xcode-themes-cursor`
 ---@field bold_keywords? boolean Bold keywords, like Xcode
 ---@field overrides? table<string, vim.api.keyset.highlight> Highlight groups to replace or add
 

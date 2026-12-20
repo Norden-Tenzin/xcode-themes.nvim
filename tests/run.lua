@@ -114,8 +114,12 @@ test('options', function()
   eq(true, hl('Statement').bold)
 end)
 
-test('black_cursor only changes light themes', function()
-  themes.setup { black_cursor = true }
+test('black_cursor only changes themes that are black in Xcode', function()
+  for _, variant in ipairs { 'default-dark', 'default-light' } do
+    themes.setup { black_cursor = true }
+    vim.cmd.colorscheme('xcode-' .. variant)
+    eq(0x007AFF, hl('Cursor').bg)
+  end
   vim.cmd.colorscheme 'xcode-classic-light'
   eq(0x000000, hl('Cursor').bg)
   vim.cmd.colorscheme 'xcode-classic-dark'

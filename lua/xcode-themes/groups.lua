@@ -4,7 +4,6 @@ local M = {}
 local ui = {
   dark = {
     strong = '#FFFFFF',
-    cursor = '#FFFFFF',
     folder = '#5EC8FF',
     gutter = '#747478',
     find = '#FFFB00',
@@ -16,9 +15,6 @@ local ui = {
   },
   light = {
     strong = '#000000',
-    -- Xcode's is black, but it is a thin bar. Under a block the terminal picks the letter's
-    -- color, often black, so use one that both black and white are readable on.
-    cursor = '#007AFF',
     folder = '#0A84FF',
     gutter = '#8A8A8E',
     find = '#FFFB00',
@@ -52,6 +48,9 @@ function M.get(palette, variant, opts)
   local c = extend(palette, variant)
   local bg = not opts.transparent and c.bg or nil
   local bold = opts.bold_keywords
+  -- Xcode's cursor is a thin bar. Under a block the terminal picks the letter's color, often
+  -- black, so unless asked to, replace a black cursor with the blue of the Default themes.
+  local cursor = (c.cursor == '#000000' and not opts.black_cursor) and '#007AFF' or c.cursor
 
   local groups = {
     -- Editor
@@ -59,7 +58,7 @@ function M.get(palette, variant, opts)
     NormalFloat = { fg = c.fg, bg = bg },
     FloatBorder = { fg = c.gutter, bg = bg },
     FloatTitle = { fg = c.strong, bg = bg, bold = true },
-    Cursor = { fg = c.bg, bg = opts.black_cursor and c.strong or c.cursor },
+    Cursor = { fg = c.bg, bg = cursor },
     CursorLine = { bg = c.line },
     CursorColumn = { bg = c.line },
     ColorColumn = { bg = c.line },
