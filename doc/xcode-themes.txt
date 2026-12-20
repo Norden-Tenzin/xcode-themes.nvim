@@ -37,7 +37,7 @@ Optional. Call it before |:colorscheme|. Defaults: >lua
   require('xcode-themes').setup {
     transparent = false,
     terminal_background = false,
-    black_cursor = false,
+    cursor = 'auto',
     bold_keywords = true,
     overrides = {},
   }
@@ -51,9 +51,11 @@ terminal_background
                  The terminal must support OSC 11 and 111. With `transparent`
                  as well, the theme's color is what shows through.
 
-black_cursor     Use Xcode's black cursor in the light Classic and High Contrast
-                 themes. The terminal must
-                 cooperate, see |xcode-themes-cursor|.
+cursor           Cursor color:
+                   'auto'     Xcode's, but blue where Xcode's is black.
+                   'xcode'    Xcode's, always. Black needs a terminal that
+                              cooperates, see |xcode-themes-cursor|.
+                   '#RRGGBB'  This color in every theme.
 
 bold_keywords    Show keywords in bold, like Xcode.
 
@@ -67,14 +69,17 @@ CURSOR                                                   *xcode-themes-cursor*
 By default the terminal picks the cursor color, which can be invisible on a
 light background. Loading a theme therefore adds the `Cursor` highlight to
 'guicursor'. It does not if 'guicursor' is empty or already names `Cursor` or
-`lCursor`. Change the color with `overrides`: >lua
-  overrides = { Cursor = { fg = '#FFFFFF', bg = '#000000' } }
-<
+`lCursor`.
+
 Xcode's cursor is blue in the Default themes. In Classic and High Contrast it
 is white when dark and black when light. The black one is replaced with blue,
 because terminals choose the color of the letter under a block cursor, often
-black, and it would disappear. If yours can match the background there, set `black_cursor`. In
-Ghostty 1.2+: >
+black, and it would disappear. If yours can match the background there, use
+Xcode's colors, or choose your own: >lua
+  require('xcode-themes').setup { cursor = 'xcode' }
+  require('xcode-themes').setup { cursor = '#FF2D55' }
+<
+To match the background in Ghostty 1.2+: >
   cursor-text = cell-background
 <
 

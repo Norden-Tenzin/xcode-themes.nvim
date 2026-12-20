@@ -44,7 +44,7 @@ language server for the project/SDK split. With lazy.nvim:
     require('xcode-themes').setup {
       transparent = false, -- let the terminal background show through
       terminal_background = false, -- also color the border around Neovim, until you quit
-      black_cursor = false, -- like Xcode in some light themes; see Cursor below
+      cursor = 'auto', -- or 'xcode', or a color like '#FF2D55'; see Cursor below
       bold_keywords = true,
       overrides = {}, -- e.g. { Comment = { fg = '#84B360', italic = true } }
     }
@@ -70,7 +70,9 @@ cursor, as in the screenshots:
 1. Let your terminal match the letter to the background. The
    [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) themes already
    do. With another Ghostty theme, add `cursor-text = cell-background` to your config (1.2+).
-2. Set `black_cursor = true` in `setup`.
+2. Set `cursor = 'xcode'` in `setup`.
+
+Or pick your own for every theme, such as `cursor = '#FF2D55'`.
 
 The color is applied by adding `Cursor` to `'guicursor'`. If yours already names a cursor
 highlight, it is left alone.

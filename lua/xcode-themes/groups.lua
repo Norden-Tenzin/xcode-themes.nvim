@@ -49,8 +49,13 @@ function M.get(palette, variant, opts)
   local bg = not opts.transparent and c.bg or nil
   local bold = opts.bold_keywords
   -- Xcode's cursor is a thin bar. Under a block the terminal picks the letter's color, often
-  -- black, so unless asked to, replace a black cursor with the blue of the Default themes.
-  local cursor = (c.cursor == '#000000' and not opts.black_cursor) and '#007AFF' or c.cursor
+  -- black, so by default replace a black cursor with the blue of the Default themes.
+  local cursor = opts.cursor
+  if cursor == 'auto' then
+    cursor = c.cursor == '#000000' and '#007AFF' or c.cursor
+  elseif cursor == 'xcode' then
+    cursor = c.cursor
+  end
 
   local groups = {
     -- Editor

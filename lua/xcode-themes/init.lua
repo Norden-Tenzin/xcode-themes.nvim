@@ -3,7 +3,7 @@ local M = {}
 ---@class xcode-themes.Opts
 ---@field transparent? boolean Let the terminal background show through
 ---@field terminal_background? boolean Recolor the terminal's own background, seen around the edges
----@field black_cursor? boolean Black cursor in the light Classic and High Contrast themes, like Xcode. See `:help xcode-themes-cursor`
+---@field cursor? string 'auto', 'xcode' or a color. See `:help xcode-themes-cursor`
 ---@field bold_keywords? boolean Bold keywords, like Xcode
 ---@field overrides? table<string, vim.api.keyset.highlight> Highlight groups to replace or add
 
@@ -11,7 +11,7 @@ local M = {}
 M.opts = {
   transparent = false,
   terminal_background = false,
-  black_cursor = false,
+  cursor = 'auto',
   bold_keywords = true,
   overrides = {},
 }
@@ -21,7 +21,9 @@ function M.setup(opts)
   opts = opts or {}
   vim.validate('transparent', opts.transparent, 'boolean', true)
   vim.validate('terminal_background', opts.terminal_background, 'boolean', true)
-  vim.validate('black_cursor', opts.black_cursor, 'boolean', true)
+  vim.validate('cursor', opts.cursor, function(value)
+    return value == 'auto' or value == 'xcode' or (type(value) == 'string' and vim.api.nvim_get_color_by_name(value) ~= -1)
+  end, true, "'auto', 'xcode' or a color")
   vim.validate('bold_keywords', opts.bold_keywords, 'boolean', true)
   vim.validate('overrides', opts.overrides, 'table', true)
   M.opts = vim.tbl_extend('force', M.opts, opts)
