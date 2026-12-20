@@ -106,6 +106,7 @@ test('options', function()
   themes.setup { transparent = true, bold_keywords = false, overrides = { Comment = { italic = true } } }
   vim.cmd.colorscheme 'xcode-classic-dark'
   eq(nil, hl('Normal').bg)
+  assert(hl('NormalFloat').bg and hl('Pmenu').bg, 'popups stay solid')
   eq(nil, hl('Statement').bold)
   eq(nil, hl('Comment').fg)
   eq(true, hl('Comment').italic)

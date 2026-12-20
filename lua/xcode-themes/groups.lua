@@ -5,6 +5,7 @@ local ui = {
   dark = {
     strong = '#FFFFFF',
     folder = '#5EC8FF',
+    selected = '#0059D1', -- selected menu row in macOS
     gutter = '#747478',
     find = '#FFFB00',
     info = '#7B7BFF',
@@ -16,6 +17,7 @@ local ui = {
   light = {
     strong = '#000000',
     folder = '#0A84FF',
+    selected = '#0064E1',
     gutter = '#8A8A8E',
     find = '#FFFB00',
     info = '#5252D6',
@@ -26,6 +28,18 @@ local ui = {
   },
 }
 
+---The color halfway between two others.
+---@param a string
+---@param b string
+---@return string
+local function blend(a, b)
+  local result = '#'
+  for i = 2, 6, 2 do
+    result = result .. ('%02X'):format((tonumber(a:sub(i, i + 1), 16) + tonumber(b:sub(i, i + 1), 16)) / 2)
+  end
+  return result
+end
+
 ---The palette plus the colors Xcode has no setting for. Where possible those are borrowed from
 ---the theme's own syntax colors, so that High Contrast gets stronger ones too.
 ---@param palette table<string, string>
@@ -34,6 +48,8 @@ local ui = {
 local function extend(palette, variant)
   local dark = vim.endswith(variant, 'dark')
   local c = vim.tbl_extend('error', palette, ui[dark and 'dark' or 'light'])
+  c.float = dark and blend(c.bg, c.popup) or c.popup
+  c.secondary = blend(c.gutter, c.fg)
   c.error = c.string
   c.warning = dark and c.number or c.attribute -- numbers are blue in the light themes
   c.ok = vim.startswith(variant, 'default') and c.green or c.comment -- gray in Default
@@ -60,9 +76,10 @@ function M.get(palette, variant, opts)
   local groups = {
     -- Editor
     Normal = { fg = c.fg, bg = bg },
-    NormalFloat = { fg = c.fg, bg = bg },
-    FloatBorder = { fg = c.gutter, bg = bg },
-    FloatTitle = { fg = c.strong, bg = bg, bold = true },
+    -- Popups stay solid when the editor is transparent, or the code behind shows through.
+    NormalFloat = { fg = c.fg, bg = c.float },
+    FloatBorder = { fg = c.gutter, bg = c.float },
+    FloatTitle = { fg = c.strong, bg = c.float, bold = true },
     Cursor = { fg = c.bg, bg = cursor },
     CursorLine = { bg = c.line },
     CursorColumn = { bg = c.line },
@@ -90,9 +107,9 @@ function M.get(palette, variant, opts)
     TabLine = { fg = c.gutter, bg = c.line },
     TabLineFill = { bg = c.line },
     TabLineSel = { fg = c.strong, bg = c.popup },
-    Pmenu = { fg = c.fg, bg = bg },
-    PmenuSel = { fg = c.strong, bg = c.selection },
-    PmenuSbar = { bg = c.line },
+    Pmenu = { fg = c.fg, bg = c.float },
+    PmenuSel = { fg = '#FFFFFF', bg = c.selected },
+    PmenuSbar = { bg = c.float },
     PmenuThumb = { bg = c.gutter },
     Directory = { fg = c.fg },
     Title = { fg = c.strong, bold = true },
@@ -223,6 +240,21 @@ function M.get(palette, variant, opts)
     NvimTreeFolderIcon = { fg = c.folder },
     NvimTreeIndentMarker = { fg = c.gutter },
     NeoTreeDirectoryIcon = { fg = c.folder },
+    TelescopeNormal = { link = 'NormalFloat' },
+    TelescopeBorder = { link = 'FloatBorder' },
+    TelescopeTitle = { link = 'FloatTitle' },
+    TelescopeSelection = { link = 'PmenuSel' },
+    TelescopeMatching = { bold = true, underline = true },
+    TelescopePromptPrefix = { fg = c.secondary },
+    TelescopePromptCounter = { fg = c.secondary },
+    TelescopeResultsComment = { fg = c.secondary },
+    WhichKey = { fg = c.url, bold = true },
+    WhichKeyDesc = { fg = c.fg },
+    WhichKeyGroup = { fg = c.keyword },
+    WhichKeySeparator = { fg = c.secondary },
+    BlinkCmpMenuBorder = { link = 'FloatBorder' },
+    BlinkCmpDocBorder = { link = 'FloatBorder' },
+    BlinkCmpSignatureHelpBorder = { link = 'FloatBorder' },
     MinimapCurrentLine = { fg = c.mark },
   }
 
