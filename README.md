@@ -4,6 +4,8 @@ Xcode's editor themes for Neovim, including the part that makes Xcode look like 
 names are colored by whether they are declared here, come from your project, or come
 from the SDK or standard library.
 
+Using Ghostty? [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) gives your terminal the same colors.
+
 - Colors are extracted from Xcode's own theme files and converted to sRGB.
 - Themes the editor, diagnostics, diffs, spelling and `:terminal` too.
 - Uses treesitter and LSP semantic tokens. Checked with Swift, Rust and TypeScript.
@@ -56,7 +58,8 @@ names a cursor highlight, it is left alone.
 In the light themes the cursor is blue instead of Xcode's black. Terminals choose the color of
 the letter under a block cursor, often black, and it would disappear. If yours can match the
 background there, set `black_cursor = true`. In Ghostty 1.2+ that is
-`cursor-text = cell-background`, which the xcode-themes.ghostty themes already include.
+`cursor-text = cell-background`, which the [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) themes
+already include.
 
 ## Limits
 
