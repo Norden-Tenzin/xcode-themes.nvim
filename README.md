@@ -5,8 +5,13 @@ names are colored by whether they are declared here, come from your project, or 
 from the SDK or standard library.
 
 - Colors are extracted from Xcode's own theme files and converted to sRGB.
+- Themes the editor, diagnostics, diffs, spelling and `:terminal` too.
 - Uses treesitter and LSP semantic tokens. Checked with Swift, Rust and TypeScript.
 - Extra Swift rules for `// MARK:`, `@State`, declarations and argument labels.
+
+![Default, Classic and High Contrast, dark](assets/dark.png)
+
+![Default, Classic and High Contrast, light](assets/light.png)
 
 ## Colorschemes
 
@@ -16,19 +21,24 @@ from the SDK or standard library.
 | `xcode-classic-dark` | `xcode-classic-light` |
 | `xcode-high-contrast-dark` | `xcode-high-contrast-light` |
 
+Default and Classic differ only in their comments: gray in Default, green in Classic.
+High Contrast strengthens the text and most syntax colors, and darkens the dark background.
+
 ## Setup
 
-Needs Neovim with truecolor, a treesitter parser for your language, and a language server
-for the project/SDK split. With lazy.nvim:
+Needs Neovim 0.11+, a truecolor terminal, a treesitter parser for your language, and a
+language server for the project/SDK split. With lazy.nvim:
 
 ```lua
 {
-  dir = '~/code/xcode-themes.nvim',
+  'Norden-Tenzin/xcode-themes.nvim',
   lazy = false,
   priority = 1000,
   config = function()
     require('xcode-themes').setup {
       transparent = false, -- let the terminal background show through
+      terminal_background = false, -- also color the border around Neovim, until you quit
+      black_cursor = false, -- black in the light themes, like Xcode; see below
       bold_keywords = true,
       overrides = {}, -- e.g. { Comment = { fg = '#84B360', italic = true } }
     }
@@ -36,6 +46,17 @@ for the project/SDK split. With lazy.nvim:
   end,
 }
 ```
+
+`setup` is optional; `:colorscheme xcode-classic-dark` works on its own. If you do call it,
+call it before `:colorscheme`. See `:help xcode-themes` for all options.
+
+The themes also color the cursor, by adding `Cursor` to `'guicursor'`. If yours already
+names a cursor highlight, it is left alone.
+
+In the light themes the cursor is blue instead of Xcode's black. Terminals choose the color of
+the letter under a block cursor, often black, and it would disappear. If yours can match the
+background there, set `black_cursor = true`. In Ghostty 1.2+ that is
+`cursor-text = cell-background`, which the xcode-themes.ghostty themes already include.
 
 ## Limits
 
@@ -49,6 +70,12 @@ On a Mac with Xcode installed:
 
 ```sh
 swift tools/generate-palettes.swift > lua/xcode-themes/palettes.lua
+```
+
+## Tests
+
+```sh
+nvim --clean -l tests/run.lua
 ```
 
 ## License

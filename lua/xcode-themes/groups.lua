@@ -4,34 +4,52 @@ local M = {}
 local ui = {
   dark = {
     strong = '#FFFFFF',
+    cursor = '#FFFFFF',
+    folder = '#5EC8FF',
     gutter = '#747478',
     find = '#FFFB00',
-    error = '#FB635C',
-    warning = '#F3C36B',
     info = '#7B7BFF',
+    green = '#84B360',
     diff_add = '#2F4036',
     diff_change = '#333F55',
     diff_delete = '#4A3034',
   },
   light = {
     strong = '#000000',
+    -- Xcode's is black, but it is a thin bar. Under a block the terminal picks the letter's
+    -- color, often black, so use one that both black and white are readable on.
+    cursor = '#007AFF',
+    folder = '#0A84FF',
     gutter = '#8A8A8E',
     find = '#FFFB00',
-    error = '#C9302A',
-    warning = '#8F5F00',
     info = '#5252D6',
+    green = '#2D8504',
     diff_add = '#DDF3DF',
     diff_change = '#E0EAFB',
     diff_delete = '#FBE1DF',
   },
 }
 
+---The palette plus the colors Xcode has no setting for. Where possible those are borrowed from
+---the theme's own syntax colors, so that High Contrast gets stronger ones too.
 ---@param palette table<string, string>
----@param background 'dark'|'light'
+---@param variant string
+---@return table<string, string>
+local function extend(palette, variant)
+  local dark = vim.endswith(variant, 'dark')
+  local c = vim.tbl_extend('error', palette, ui[dark and 'dark' or 'light'])
+  c.error = c.string
+  c.warning = dark and c.number or c.attribute -- numbers are blue in the light themes
+  c.ok = vim.startswith(variant, 'default') and c.green or c.comment -- gray in Default
+  return c
+end
+
+---@param palette table<string, string>
+---@param variant string
 ---@param opts xcode-themes.Opts
 ---@return table<string, vim.api.keyset.highlight>
-function M.get(palette, background, opts)
-  local c = vim.tbl_extend('error', palette, ui[background])
+function M.get(palette, variant, opts)
+  local c = extend(palette, variant)
   local bg = not opts.transparent and c.bg or nil
   local bold = opts.bold_keywords
 
@@ -41,7 +59,7 @@ function M.get(palette, background, opts)
     NormalFloat = { fg = c.fg, bg = bg },
     FloatBorder = { fg = c.gutter, bg = bg },
     FloatTitle = { fg = c.strong, bg = bg, bold = true },
-    Cursor = { fg = c.bg, bg = c.strong },
+    Cursor = { fg = c.bg, bg = opts.black_cursor and c.strong or c.cursor },
     CursorLine = { bg = c.line },
     CursorColumn = { bg = c.line },
     ColorColumn = { bg = c.line },
@@ -63,6 +81,8 @@ function M.get(palette, background, opts)
     WinSeparator = { fg = c.border },
     StatusLine = { fg = c.fg, bg = c.popup },
     StatusLineNC = { fg = c.gutter, bg = c.line },
+    WinBar = { fg = c.fg, bg = bg, bold = true },
+    WinBarNC = { fg = c.gutter, bg = bg },
     TabLine = { fg = c.gutter, bg = c.line },
     TabLineFill = { bg = c.line },
     TabLineSel = { fg = c.strong, bg = c.popup },
@@ -74,9 +94,14 @@ function M.get(palette, background, opts)
     Title = { fg = c.strong, bold = true },
     ErrorMsg = { fg = c.error },
     WarningMsg = { fg = c.warning },
+    ModeMsg = { fg = c.fg, bold = true },
     MoreMsg = { fg = c.mark },
     Question = { fg = c.mark },
     QuickFixLine = { bg = c.popup },
+    SpellBad = { undercurl = true, sp = c.error },
+    SpellCap = { undercurl = true, sp = c.warning },
+    SpellRare = { undercurl = true, sp = c.info },
+    SpellLocal = { undercurl = true, sp = c.gutter },
 
     -- Syntax
     Comment = { fg = c.comment },
@@ -173,7 +198,7 @@ function M.get(palette, background, opts)
     DiagnosticWarn = { fg = c.warning },
     DiagnosticInfo = { fg = c.info },
     DiagnosticHint = { fg = c.gutter },
-    DiagnosticOk = { fg = c.mark },
+    DiagnosticOk = { fg = c.ok },
     DiagnosticUnderlineError = { undercurl = true, sp = c.error },
     DiagnosticUnderlineWarn = { undercurl = true, sp = c.warning },
     DiagnosticUnderlineInfo = { undercurl = true, sp = c.info },
@@ -184,13 +209,16 @@ function M.get(palette, background, opts)
     DiffChange = { bg = c.diff_change },
     DiffDelete = { bg = c.diff_delete },
     DiffText = { bg = c.selection },
-    Added = { fg = c.mark },
+    Added = { fg = c.ok },
     Changed = { fg = c.url },
     Removed = { fg = c.error },
 
     -- Plugins
     IblIndent = { fg = c.popup },
     IblScope = { fg = c.gutter },
+    NvimTreeFolderIcon = { fg = c.folder },
+    NvimTreeIndentMarker = { fg = c.gutter },
+    NeoTreeDirectoryIcon = { fg = c.folder },
     MinimapCurrentLine = { fg = c.mark },
   }
 
@@ -207,6 +235,35 @@ function M.get(palette, background, opts)
   end
 
   return groups
+end
+
+---Colors 0-15 for `:terminal`.
+---@param palette table<string, string>
+---@param variant string
+---@return string[]
+function M.terminal(palette, variant)
+  local dark = vim.endswith(variant, 'dark')
+  local c = extend(palette, variant)
+  local black, white = dark and c.popup or c.fg, dark and c.fg or c.gutter
+  local bright_white = dark and c.strong or c.border
+  return {
+    black,
+    c.error,
+    c.ok,
+    c.warning,
+    c.url,
+    c.keyword,
+    c.decl_other,
+    white,
+    c.gutter,
+    c.error,
+    c.ok,
+    c.warning,
+    c.url,
+    c.keyword,
+    c.decl_type,
+    bright_white,
+  }
 end
 
 return M

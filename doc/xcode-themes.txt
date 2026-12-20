@@ -1,0 +1,79 @@
+*xcode-themes.txt*    Xcode's editor themes for Neovim
+
+==============================================================================
+CONTENTS                                               *xcode-themes-contents*
+
+  1. Introduction ............................. |xcode-themes|
+  2. Colorschemes ............................. |xcode-themes-colorschemes|
+  3. Setup .................................... |xcode-themes.setup()|
+  4. Cursor ................................... |xcode-themes-cursor|
+
+==============================================================================
+INTRODUCTION                                                    *xcode-themes*
+
+Xcode's own theme colors, converted to sRGB. Names are colored by whether they
+are declared here, come from your project, or come from the SDK or standard
+library. That split needs a language server with semantic tokens, see
+|lsp-semantic-highlight|. Everything else needs only a |treesitter| parser.
+
+Requires Neovim 0.11+ and a truecolor terminal.
+
+==============================================================================
+COLORSCHEMES                                       *xcode-themes-colorschemes*
+
+  xcode-default-dark           xcode-default-light
+  xcode-classic-dark           xcode-classic-light
+  xcode-high-contrast-dark     xcode-high-contrast-light
+
+Load one with |:colorscheme|: >vim
+  :colorscheme xcode-classic-dark
+<
+Each one sets 'background' and 'termguicolors'.
+
+==============================================================================
+SETUP                                                   *xcode-themes.setup()*
+
+Optional. Call it before |:colorscheme|. Defaults: >lua
+  require('xcode-themes').setup {
+    transparent = false,
+    terminal_background = false,
+    black_cursor = false,
+    bold_keywords = true,
+    overrides = {},
+  }
+<
+transparent      Let the terminal background show through.
+
+terminal_background
+                 Give the terminal's own background the theme's color, so no
+                 border of another color shows around Neovim. Undone when
+                 Neovim exits, is suspended or loads another colorscheme.
+                 The terminal must support OSC 11 and 111. With `transparent`
+                 as well, the theme's color is what shows through.
+
+black_cursor     Use Xcode's black cursor in the light themes. The terminal must
+                 cooperate, see |xcode-themes-cursor|.
+
+bold_keywords    Show keywords in bold, like Xcode.
+
+overrides        Highlight groups to replace or add. Each value is passed to
+                 |nvim_set_hl()| and replaces the whole group: >lua
+  overrides = { Comment = { fg = '#84B360', italic = true } }
+<
+==============================================================================
+CURSOR                                                   *xcode-themes-cursor*
+
+By default the terminal picks the cursor color, which can be invisible on a
+light background. Loading a theme therefore adds the `Cursor` highlight to
+'guicursor'. It does not if 'guicursor' is empty or already names `Cursor` or
+`lCursor`. Change the color with `overrides`: >lua
+  overrides = { Cursor = { fg = '#FFFFFF', bg = '#000000' } }
+<
+In the light themes the cursor is blue instead of Xcode's black. Terminals
+choose the color of the letter under a block cursor, often black, and it would
+disappear. If yours can match the background there, set `black_cursor`. In
+Ghostty 1.2+: >
+  cursor-text = cell-background
+<
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
