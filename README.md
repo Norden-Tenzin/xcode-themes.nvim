@@ -15,6 +15,9 @@ Using Ghostty? [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-the
 
 ![Default, Classic and High Contrast, light](assets/light.png)
 
+Shown in Ghostty with rust-analyzer, nvim-tree and gitsigns, which are not included. The font is
+[SF Mono with Nerd Font icons](https://github.com/shaunsingh/SFMono-Nerd-Font-Ligaturized).
+
 ## Colorschemes
 
 | Dark | Light |
