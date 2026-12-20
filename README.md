@@ -43,7 +43,7 @@ language server for the project/SDK split. With lazy.nvim:
     require('xcode-themes').setup {
       transparent = false, -- let the terminal background show through
       terminal_background = false, -- also color the border around Neovim, until you quit
-      black_cursor = false, -- black in the light themes, like Xcode; see below
+      black_cursor = false, -- black in the light themes, like Xcode; see Cursor below
       bold_keywords = true,
       overrides = {}, -- e.g. { Comment = { fg = '#84B360', italic = true } }
     }
@@ -55,14 +55,19 @@ language server for the project/SDK split. With lazy.nvim:
 `setup` is optional; `:colorscheme xcode-classic-dark` works on its own. If you do call it,
 call it before `:colorscheme`. See `:help xcode-themes` for all options.
 
-The themes also color the cursor, by adding `Cursor` to `'guicursor'`. If yours already
-names a cursor highlight, it is left alone.
+### Cursor
 
-In the light themes the cursor is blue instead of Xcode's black. Terminals choose the color of
-the letter under a block cursor, often black, and it would disappear. If yours can match the
-background there, set `black_cursor = true`. In Ghostty 1.2+ that is
-`cursor-text = cell-background`, which the [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) themes
-already include.
+Xcode's cursor is white in the dark themes and black in the light ones. In the light themes it
+is blue here by default, because many terminals draw the letter under the cursor in black, and
+on a black cursor it would disappear. To get the black cursor, as in the screenshots:
+
+1. Let your terminal match the letter to the background. The
+   [xcode-themes.ghostty](https://github.com/Norden-Tenzin/xcode-themes.ghostty) themes already
+   do. With another Ghostty theme, add `cursor-text = cell-background` to your config (1.2+).
+2. Set `black_cursor = true` in `setup`.
+
+The color is applied by adding `Cursor` to `'guicursor'`. If yours already names a cursor
+highlight, it is left alone.
 
 ## Limits
 
